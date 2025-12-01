@@ -1,0 +1,178 @@
+spring:
+  application:
+    name: ui-pilot-backend
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+  
+  # 数据源配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/ui_pilot_db
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # JPA配置
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+      format_sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        jdbc:
+          lob:
+            non_contextual_creation: true
+  
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    password:
+    database: 0
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 20
+        max-wait: -1ms
+        max-idle: 10
+        min-idle: 0
+  
+
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  tomcat:
+    max-swallow-size: 100MB
+
+# 日志配置
+logging:
+  level:
+    com.uipilot: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/application.log
+
+# JWT配置
+jwt:
+  secret: ui-pilot-jwt-secret-key-2024
+  expiration: 86400000 # 24小时
+  refresh-expiration: 604800000 # 7天
+
+# AI服务配置
+ai:
+  openai:
+    api-key: ${OPENAI_API_KEY:}
+    base-url: https://api.openai.com/v1
+  
+  # 本地AI服务（可选）
+  local:
+    base-url: http://localhost:5000
+    timeout: 30000
+
+# 文件存储配置
+file:
+  storage:
+    type: local # local, s3, oss
+    local:
+      base-path: ./uploads
+      max-size: 50MB
+    s3:
+      endpoint: ${S3_ENDPOINT:}
+      access-key: ${S3_ACCESS_KEY:}
+      secret-key: ${S3_SECRET_KEY:}
+      bucket: ${S3_BUCKET:ui-pilot}
+
+# 跨域配置
+cors:
+  allowed-origins: "http://localhost:3000,http://127.0.0.1:3000"
+  allowed-methods: "GET,POST,PUT,DELETE,OPTIONS"
+  allowed-headers: "*"
+  allow-credentials: true
+
+# 安全配置
+security:
+  oauth2:
+    client:
+      registration:
+        github:
+          client-id: ${GITHUB_CLIENT_ID:}
+          client-secret: ${GITHUB_CLIENT_SECRET:}
+        google:
+          client-id: ${GOOGLE_CLIENT_ID:}
+          client-secret: ${GOOGLE_CLIENT_SECRET:}
+
+# 监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info,metrics"
+  endpoint:
+    health:
+      show-details: always
+
+# 开发环境配置
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  
+  # 开发环境数据库
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  
+  # H2控制台
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  # 开发环境日志级别
+  logging:
+    level:
+      com.uipilot: DEBUG
+
+# 生产环境配置
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  
+  # 生产环境数据库
+  datasource:
+    url: ${DATABASE_URL:}
+    username: ${DATABASE_USERNAME:}
+    password: ${DATABASE_PASSWORD:}
+  
+  # 生产环境日志级别
+  logging:
+    level:
+      com.uipilot: INFO
+      org.springframework: WARN

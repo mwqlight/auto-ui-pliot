@@ -1,0 +1,74 @@
+// 主题色
+$primary-bg: #0a0b18;
+$secondary-bg: #1a1b3b;
+$tertiary-bg: #2a2b5c;
+
+// 霓虹色
+$neon-blue: #00e5ff;
+$neon-purple: #d400ff;
+$neon-pink: #ff00c8;
+$neon-green: #00ff88;
+
+// 文字色
+$text-primary: #ffffff;
+$text-secondary: #e0e0e0;
+$text-tertiary: #b0b0b0;
+$text-muted: #808080;
+
+// 边框色
+$border-light: rgba(255, 255, 255, 0.1);
+$border-medium: rgba(255, 255, 255, 0.2);
+$border-strong: rgba(255, 255, 255, 0.3);
+
+// 渐变
+$gradient-primary: linear-gradient(135deg, $neon-blue 0%, $neon-purple 100%);
+$gradient-secondary: linear-gradient(135deg, $neon-purple 0%, $neon-pink 100%);
+$gradient-bg: linear-gradient(135deg, $primary-bg 0%, $secondary-bg 100%);
+
+// 阴影
+$shadow-glow-blue: 0 0 20px rgba(0, 229, 255, 0.3);
+$shadow-glow-purple: 0 0 20px rgba(212, 0, 255, 0.3);
+$shadow-glow-pink: 0 0 20px rgba(255, 0, 200, 0.3);
+$shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+// 圆角
+$border-radius-sm: 4px;
+$border-radius: 8px;
+$border-radius-lg: 12px;
+$border-radius-xl: 16px;
+$border-radius-round: 50%;
+
+// 间距
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+// 字体大小
+$font-size-xs: 12px;
+$font-size-sm: 14px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-xxl: 24px;
+$font-size-xxxl: 32px;
+
+// 动画
+$transition-fast: 0.15s ease;
+$transition-normal: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+// 3D效果
+$depth-1: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+$depth-2: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+$depth-3: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+$depth-4: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+
+// 响应式断点
+$breakpoint-xs: 480px;
+$breakpoint-sm: 768px;
+$breakpoint-md: 1024px;
+$breakpoint-lg: 1200px;
+$breakpoint-xl: 1440px;

@@ -1,0 +1,262 @@
+@import './variables.scss';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: $primary-bg;
+  color: $text-primary;
+  overflow: hidden;
+}
+
+#app {
+  height: 100%;
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, $neon-blue 0%, $neon-purple 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, $neon-purple 0%, $neon-pink 100%);
+}
+
+// 高科技按钮样式
+.high-tech-btn {
+  background: $gradient-primary;
+  border: none;
+  border-radius: $border-radius;
+  color: white;
+  padding: $spacing-sm $spacing-lg;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all $transition-normal;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-glow-blue;
+    
+    &::before {
+      left: 100%;
+    }
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+  
+  &.secondary {
+    background: transparent;
+    border: 2px solid $neon-blue;
+    color: $neon-blue;
+    
+    &:hover {
+      background: rgba(0, 229, 255, 0.1);
+      box-shadow: $shadow-glow-blue;
+    }
+  }
+}
+
+// 高科技卡片样式
+.high-tech-card {
+  background: rgba(26, 27, 59, 0.8);
+  border: 1px solid $border-light;
+  border-radius: $border-radius-lg;
+  backdrop-filter: blur(10px);
+  transition: all $transition-normal;
+  
+  &:hover {
+    border-color: $neon-blue;
+    box-shadow: $shadow-glow-blue;
+    transform: translateY(-4px);
+  }
+  
+  &.glow-purple {
+    &:hover {
+      border-color: $neon-purple;
+      box-shadow: $shadow-glow-purple;
+    }
+  }
+}
+
+// 3D效果
+.perspective-3d {
+  perspective: 1000px;
+}
+
+.transform-3d {
+  transform-style: preserve-3d;
+  transition: transform $transition-normal;
+  
+  &:hover {
+    transform: rotateY(5deg) rotateX(5deg);
+  }
+}
+
+// 霓虹文字效果
+.neon-text {
+  color: $neon-blue;
+  text-shadow: 
+    0 0 5px $neon-blue,
+    0 0 10px $neon-blue,
+    0 0 20px $neon-blue;
+  
+  &.purple {
+    color: $neon-purple;
+    text-shadow: 
+      0 0 5px $neon-purple,
+      0 0 10px $neon-purple,
+      0 0 20px $neon-purple;
+  }
+  
+  &.pink {
+    color: $neon-pink;
+    text-shadow: 
+      0 0 5px $neon-pink,
+      0 0 10px $neon-pink,
+      0 0 20px $neon-pink;
+  }
+}
+
+// 粒子背景动画
+@keyframes particle-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+  }
+}
+
+.particle {
+  position: absolute;
+  background: $neon-blue;
+  border-radius: 50%;
+  animation: particle-float 6s ease-in-out infinite;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, $neon-blue 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    opacity: 0.3;
+  }
+}
+
+// 响应式工具类
+.responsive-grid {
+  display: grid;
+  gap: $spacing-md;
+  
+  @media (min-width: $breakpoint-sm) {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  
+  @media (min-width: $breakpoint-lg) {
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  }
+}
+
+// 加载动画
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 20px $neon-blue;
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 40px $neon-purple;
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+// 全息效果
+.hologram-effect {
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      45deg,
+      transparent 0%,
+      rgba(0, 229, 255, 0.1) 25%,
+      transparent 50%,
+      rgba(212, 0, 255, 0.1) 75%,
+      transparent 100%
+    );
+    background-size: 200% 200%;
+    animation: hologram-scan 3s linear infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes hologram-scan {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 200% 200%;
+  }
+}
+
+// 工具类
+.text-gradient {
+  background: $gradient-primary;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.border-glow {
+  box-shadow: 
+    0 0 0 1px rgba(0, 229, 255, 0.3),
+    0 0 20px rgba(0, 229, 255, 0.1);
+}
